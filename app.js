@@ -24,17 +24,10 @@ function getHumanChoice() {
     return choixmini;
 }
 
-/* création des variables de scores */
-
-
-
-/* logique d'un seul round */
-
-
-/* Création de playGame */
-
-function playGame() {
-    
+/* button logic */
+const button = document.querySelectorAll("button");
+button.addEventListener("click", () =>
+    function playRound(humanChoice,computerChoice) {
 humanScore = 0;
 
 computerScore = 0;
@@ -44,6 +37,23 @@ const rules = {
 "scissors": "paper",
 "paper": "rock",
 }
+    if (rules[humanChoice] === computerChoice) {
+        humanScore++
+        alert("You Win!");
+    }
+    else if (rules[computerChoice] === humanChoice){
+        computerScore++
+        alert("You Lose!");
+    }
+    else if (humanChoice === computerChoice) {
+        alert("Draw");
+    }
+}
+)
+
+function playGame() {
+    
+
 
 function playRound(humanChoice,computerChoice) {
     if (rules[humanChoice] === computerChoice) {
@@ -62,7 +72,7 @@ for (let i = 1; i <= 5; i++)
     playRound(getHumanChoice(),getComputerChoice())
 }
 
-playGame();
+playGameORNOT();
 
 if (humanScore > computerScore) {
     alert ("You Win the game!")
