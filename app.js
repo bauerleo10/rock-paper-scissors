@@ -1,4 +1,3 @@
-/* logique du choix de l'ordinateur */
 function getComputerChoice() {
     const randomNumber = Math.floor(Math.random() * 3) +1;
     if (randomNumber === 1) {
@@ -11,32 +10,24 @@ function getComputerChoice() {
         return "scissors"
     }
 }
-
-/* logique du choix de l'humain */
-
-function getHumanChoice() {
-    let choix = prompt("What will you play ?");
-    let choixmini = choix.toLowerCase();
-    if (choixmini !== "rock" && choixmini !== "paper" && choixmini !== "scissors") {
-    alert("Wrong input, please Input Rock, Paper or Scissors");
-    return getHumanChoice();
-    }
-    return choixmini;
-}
-
-/* button logic */
-const button = document.querySelectorAll("button");
-button.addEventListener("click", () =>
-    function playRound(humanChoice,computerChoice) {
 humanScore = 0;
 
 computerScore = 0;
+
+const buttons = document.querySelector("#buttons")
+
+document.getElementById("buttons").addEventListener("click", function(e) {
+    if (e.target.tagName === "BUTTON") {
+        const getHumanChoice = (e.target.id);
+
+function playRound(humanChoice,computerChoice) {
     
 const rules = {
 "rock": "scissors",
 "scissors": "paper",
 "paper": "rock",
 }
+
     if (rules[humanChoice] === computerChoice) {
         humanScore++
         alert("You Win!");
@@ -49,30 +40,38 @@ const rules = {
         alert("Draw");
     }
 }
-)
+    playRound(getHumanChoice,getComputerChoice())
 
-function playGame() {
+    function addElement () {
+    const newDiv = document.createElement("div");
+    newDiv.textContent = `${humanScore} - ${computerScore}`
+    document.body.appendChild(newDiv)
+    } 
+}
+addElement()
+if (humanScore === 5) {
+        alert ("You Win the game !")
+    humanScore = 0;
+
+computerScore = 0;}
+    else if (computerScore === 5) {
+        alert ("You Lose the game !")
+        humanScore = 0;
+
+        computerScore = 0;
+        }
+}
     
 
+)
 
-function playRound(humanChoice,computerChoice) {
-    if (rules[humanChoice] === computerChoice) {
-        humanScore++
-        alert("You Win!");
-    }
-    else if (rules[computerChoice] === humanChoice){
-        computerScore++
-        alert("You Lose!");
-    }
-    else if (humanChoice === computerChoice) {
-        alert("Draw");
-    }
-}
-for (let i = 1; i <= 5; i++)
-    playRound(getHumanChoice(),getComputerChoice())
-}
 
-playGameORNOT();
+
+/* for (let i = 1; i <= 5; i++)
+
+function playGame() {
+
+playGame();
 
 if (humanScore > computerScore) {
     alert ("You Win the game!")
@@ -83,3 +82,4 @@ else if (computerScore > humanScore) {
 else {
     alert ("It's a Draw!")
 }
+    */
